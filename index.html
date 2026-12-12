@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dc052d">
+  <title>FC Bayern Spielplan</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">FCB</div>
+      <div>
+        <p class="eyebrow">München</p>
+        <h1>FC Bayern Spielplan</h1>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="filters" aria-label="Spielplan filtern">
+      <label>
+        Wettbewerb
+        <select id="league">
+          <option value="bl1">Bundesliga</option>
+          <option value="dfb">DFB-Pokal</option>
+          <option value="cl">Champions League</option>
+          <option value="all">Alle Wettbewerbe</option>
+        </select>
+      </label>
+      <label>
+        Saison
+        <select id="season"></select>
+      </label>
+      <button id="reload" type="button">Aktualisieren</button>
+    </section>
+
+    <section class="subscription-panel" aria-labelledby="subscription-title">
+      <div>
+        <p class="eyebrow">Meine Möglichkeiten</p>
+        <h2 id="subscription-title">Verfügbarkeit prüfen</h2>
+      </div>
+      <div class="subscriptions">
+        <label><input type="checkbox" value="prime" checked> Amazon Prime</label>
+        <label><input type="checkbox" value="public" checked> Öffentlich-rechtlich</label>
+        <label><input type="checkbox" value="dazn"> DAZN</label>
+        <label><input type="checkbox" value="wow"> WOW</label>
+      </div>
+    </section>
+
+    <section class="notice" role="note">
+      <strong>Hinweis:</strong> OpenLigaDB liefert Termine und Ergebnisse, keine verlässlichen Übertragungsrechte.
+      Die Abokarte ist daher eine erste Einschätzung für Deutschland und muss vor jedem Spiel mit dem aktuellen Senderprogramm abgeglichen werden.
+    </section>
+
+    <section class="planner" aria-labelledby="planner-title">
+      <div class="planner-head">
+        <div>
+          <p class="eyebrow">Abo-Planer</p>
+          <h2 id="planner-title">Welche Abos lohnen sich für meine Spiele?</h2>
+          <p class="planner-intro">Markiere unten Spiele mit „Merken“. Der Planer sucht die günstigste Kombination aus Monatsabos und sagt dir, wann du abschließen solltest, damit ein Abo-Monat möglichst viele Spiele abdeckt. Die Auswahl gilt für alle Wettbewerbe der Saison.</p>
+        </div>
+        <div class="planner-actions">
+          <button id="select-upcoming" type="button" class="secondary">Alle kommenden hier merken</button>
+          <button id="clear-selection" type="button" class="secondary">Auswahl leeren</button>
+        </div>
+      </div>
+      <div id="plan-result" class="plan-result" aria-live="polite"></div>
+    </section>
+
+    <div id="status" class="status" role="status">Spielplan wird geladen…</div>
+    <section id="matches" class="matches" aria-live="polite"></section>
+  </main>
+
+  <template id="match-template">
+    <article class="match-card">
+      <div class="match-meta">
+        <time></time>
+        <span class="matchday"></span>
+      </div>
+      <div class="teams">
+        <div class="team team-home">
+          <img alt="" loading="lazy">
+          <span></span>
+        </div>
+        <strong class="score"></strong>
+        <div class="team team-away">
+          <span></span>
+          <img alt="" loading="lazy">
+        </div>
+      </div>
+      <div class="broadcast">
+        <span class="provider-list"></span>
+        <strong class="recommendation"></strong>
+        <span class="broadcast-note"></span>
+        <div class="broadcast-footer">
+          <label class="pick"><input type="checkbox"> Merken</label>
+          <a class="source-link" href="https://www.bundesliga.com/de/bundesliga/spieltag" target="_blank" rel="noreferrer">Quelle zur Übertragung</a>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
